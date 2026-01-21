@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estratégia Inovadora - Cresça com Método</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              background: '#020410', 
+              card: '#0f172a',
+              primary: '#f97316', 
+              secondary: '#1e40af', 
+              'primary-dark': '#c2410c',
+            },
+            animation: {
+              'grow-bar': 'growUp 1.5s ease-out forwards',
+              'float': 'float 6s ease-in-out infinite',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            backgroundImage: {
+              'glow-orange': 'radial-gradient(circle at center, rgba(249, 115, 22, 0.15) 0%, rgba(0, 0, 0, 0) 70%)',
+              'glass': 'linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
+              'glass-dark': 'linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, rgba(2, 4, 16, 0.9) 100%)',
+              'metallic': 'linear-gradient(135deg, #334155 0%, #0f172a 100%)',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #020410;
+        color: #e5e5e5;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #020410; }
+      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+      @keyframes growUp { from { height: 0; opacity: 0; } to { opacity: 1; } }
+      @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+<body class="bg-[#020410] text-white selection:bg-orange-500/30 selection:text-orange-200">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+    <div class="fixed top-20 left-1/4 w-[600px] h-[400px] bg-orange-600/10 blur-[100px] rounded-full pointer-events-none z-0"></div>
+
+    <div class="relative z-10">
+        
+        <!-- NAVBAR -->
+        <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 md:py-6 bg-transparent">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
+                <!-- Brand -->
+                <div class="flex items-center gap-2 md:gap-3 shrink-0">
+                    <div class="w-8 h-8 md:w-9 md:h-9 bg-gradient-to-br from-orange-500 to-orange-700 rounded-lg flex items-center justify-center text-white shadow-lg shadow-orange-500/20">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="md:w-5 md:h-5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                    </div>
+                    <span class="font-bold text-lg md:text-xl tracking-tight text-white leading-tight">
+                        Estratégia<span class="block md:inline text-orange-500 md:ml-1 text-sm md:text-xl -mt-1 md:mt-0">Inovadora</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#hero" class="hover:text-white transition-colors">Início</a>
+                    <a href="#comparison" class="hover:text-white transition-colors">O Método</a>
+                    <a href="#solutions" class="hover:text-white transition-colors">Soluções</a>
+                </div>
+
+                <!-- CTA Button -->
+                <a href="https://wa.me/message/6DBQJ5GH657BD1" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white px-3 py-2 md:px-5 md:py-2.5 rounded-sm text-sm font-medium transition-all backdrop-blur-sm border border-white/10 group hover:border-orange-500/50 shrink-0">
+                    <span class="hidden md:inline">Falar com consultor</span>
+                    <span class="md:hidden">Consultoria</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </nav>
+
+        <main>
+            <!-- HERO SECTION -->
+            <section id="hero" class="pt-28 md:pt-40 pb-16 md:pb-20 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col items-center text-center relative z-10">
+                    
+                    <!-- Badge -->
+                    <div class="mb-6 md:mb-8 animate-fade-in-up">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 backdrop-blur-sm">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                            </span>
+                            <span class="text-[10px] md:text-xs font-bold tracking-widest text-orange-400 uppercase">Metodologia Validada</span>
+                        </div>
+                    </div>
+
+                    <!-- Headline -->
+                    <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-6 md:mb-8 leading-[1.1] max-w-5xl mx-auto">
+                        Pare de tentar no escuro.<br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500">
+                            Comece a crescer
+                        </span> com<br />
+                        estratégia comprovada.
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="text-base md:text-xl text-gray-400 max-w-3xl mx-auto mb-6 leading-relaxed px-2">
+                        Se você é empresário e já cansou de testar ideias, gastar dinheiro à toa e não ver resultado real, a <strong class="text-white">Estratégia Inovadora</strong> existe para mudar esse jogo.
+                    </p>
+
+                    <p class="hidden md:block text-sm md:text-base text-gray-500 max-w-2xl mx-auto mb-10 border-l-2 border-orange-500/50 pl-4 text-left md:text-center italic">
+                        "Horas de pesquisa, cursos, tentativas frustradas, anúncios que não convertem. O problema não é falta de esforço — é falta de estratégia."
+                    </p>
+
+                    <!-- CTA -->
+                    <div class="flex flex-col items-center gap-4 w-full md:w-auto">
+                        <a href="https://wa.me/message/6DBQJ5GH657BD1" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-400 text-white font-bold py-4 px-8 md:py-5 md:px-12 rounded-sm shadow-[0_0_50px_-15px_rgba(249,115,22,0.5)] transition-all transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 text-base md:text-lg uppercase tracking-wide">
+                            Quero crescer com método
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                        </a>
+                        <div class="flex flex-wrap justify-center gap-4 md:gap-6 text-xs text-gray-500 font-medium tracking-wide">
+                            <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg> Resultados reais</span>
+                            <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg> Estratégia</span>
+                            <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg> Execução profissional</span>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Visual Mockup -->
+                    <div class="mt-16 md:mt-24 relative w-full max-w-5xl mx-auto">
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-blue-600/10 blur-[60px] rounded-full -z-10"></div>
+                        <div class="relative rounded-xl border border-white/10 bg-[#0f172a]/80 backdrop-blur-xl shadow-2xl overflow-hidden p-1 ring-1 ring-white/5">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#020410] via-transparent to-transparent z-10 h-1/3 bottom-0 pointer-events-none"></div>
+                            <div class="h-8 bg-black/40 border-b border-white/5 flex items-center px-4 gap-2 relative z-20">
+                                <div class="w-3 h-3 rounded-full bg-red-500/20 border border-red-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500/20 border border-green-500/50"></div>
+                                <div class="ml-4 w-1/3 h-2 bg-white/5 rounded-full"></div>
+                            </div>
+                            
+                            <div class="p-4 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 text-left relative z-20">
+                                <div class="col-span-1 md:col-span-2 space-y-4 md:space-y-6">
+                                    <div class="h-64 rounded-lg bg-gradient-to-br from-[#1e293b]/50 to-transparent border border-white/5 p-4 md:p-6 relative overflow-hidden flex flex-col">
+                                        <div class="flex justify-between items-start mb-4">
+                                            <div>
+                                                <h3 class="text-xs md:text-sm text-gray-400 font-mono uppercase tracking-wider">Crescimento de Receita</h3>
+                                                <div class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2 mt-1">
+                                                    + 127% <span class="text-[10px] md:text-xs bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded font-medium border border-green-500/20">ANUAL</span>
+                                                </div>
+                                            </div>
+                                            <div class="bg-blue-500/10 p-2 rounded-lg border border-blue-500/20">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-end justify-between h-full gap-2 pt-4" id="chart-bars">
+                                            <!-- Bars will be inserted by JS or static -->
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4 md:gap-6">
+                                        <div class="rounded-lg bg-[#1e293b]/30 border border-white/5 p-4 relative group hover:border-orange-500/30 transition-colors">
+                                            <div class="text-orange-500 mb-2 p-2 bg-orange-500/10 w-fit rounded-md">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                                            </div>
+                                            <div class="text-xl md:text-2xl font-bold text-white">4.8x</div>
+                                            <div class="text-[10px] md:text-xs text-gray-400 uppercase tracking-wide">Retorno (ROI)</div>
+                                        </div>
+                                        <div class="rounded-lg bg-gradient-to-br from-blue-900/20 to-transparent border border-white/5 p-4 relative overflow-hidden group">
+                                            <div class="absolute right-2 top-2 animate-float">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500 drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+                                            </div>
+                                            <div class="relative z-10 mt-8">
+                                                <div class="text-xl md:text-2xl font-bold text-white">Escala</div>
+                                                <div class="text-[10px] md:text-xs text-gray-400 uppercase tracking-wide">Previsível</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-span-1 bg-[#1e293b]/30 border border-white/5 rounded-lg p-5 flex flex-col h-full">
+                                     <h3 class="text-xs md:text-sm text-gray-400 font-mono uppercase mb-6 flex items-center gap-2">
+                                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg> Pipeline de Vendas
+                                     </h3>
+                                     <div class="space-y-6 flex-grow">
+                                         <!-- Pipeline items -->
+                                         <div class="space-y-2"><div class="flex justify-between text-xs text-gray-300"><span>Prospecção</span></div><div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden"><div class="h-full bg-white/10 rounded-full" style="width: 100%;"></div></div></div>
+                                         <div class="space-y-2"><div class="flex justify-between text-xs text-gray-300"><span>Qualificação</span></div><div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden"><div class="h-full bg-orange-600/40 rounded-full" style="width: 80%;"></div></div></div>
+                                         <div class="space-y-2"><div class="flex justify-between text-xs text-gray-300"><span>Proposta</span></div><div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden"><div class="h-full bg-orange-500/80 rounded-full" style="width: 60%;"></div></div></div>
+                                         <div class="space-y-2"><div class="flex justify-between text-xs text-gray-300"><span>Fechamento</span></div><div class="h-1.5 w-full bg-black/40 rounded-full overflow-hidden"><div class="h-full bg-orange-500 rounded-full" style="width: 40%;"></div></div></div>
+                                     </div>
+                                     <div class="mt-auto pt-6 border-t border-white/10">
+                                         <div class="flex items-center gap-3 bg-white/5 p-3 rounded-lg border border-white/5">
+                                             <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-[10px] font-bold border border-white/10">EI</div>
+                                             <div>
+                                                 <div class="text-xs font-bold text-white">Relatório Mensal</div>
+                                                 <div class="text-[10px] text-green-400 font-medium flex items-center gap-1">
+                                                     <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                                                     Meta Atingida
+                                                 </div>
+                                             </div>
+                                         </div>
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COMPARISON SECTION -->
+            <section id="comparison" class="py-24 relative bg-[#020410]">
+                <div class="absolute top-1/2 left-0 w-1/2 h-full bg-gradient-to-r from-red-900/5 to-transparent pointer-events-none"></div>
+                <div class="absolute top-1/2 right-0 w-1/2 h-full bg-gradient-to-l from-blue-900/5 to-transparent pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-6 relative z-10">
+                    <div class="text-center mb-20">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">
+                        A diferença entre <span class="text-gray-500 line-through decoration-red-500/50">sobreviver</span> e <span class="text-orange-500">liderar</span>.
+                    </h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                        A maioria das empresas opera no caos. Nós trazemos a ordem.
+                    </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                        <!-- Problem -->
+                        <div class="bg-[#0f0f0f] border border-white/5 rounded-sm p-8 md:p-12 relative overflow-hidden group">
+                            <div class="absolute top-0 right-0 p-4 opacity-10 grayscale">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            </div>
+                            <div class="relative z-10">
+                                <div class="flex items-center gap-4 mb-8 border-b border-white/5 pb-6">
+                                    <div class="text-gray-500"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg></div>
+                                    <h3 class="text-2xl font-bold text-gray-300">Sem Estratégia Inovadora</h3>
+                                </div>
+                                <ul class="space-y-6">
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500/50 shrink-0 mt-1"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg><p class="text-gray-500">Tentativa e erro constante, queimando caixa.</p></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500/50 shrink-0 mt-1"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg><p class="text-gray-500">Dinheiro investido sem retorno previsível.</p></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500/50 shrink-0 mt-1"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg><p class="text-gray-500">Falta de posicionamento e autoridade no mercado.</p></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500/50 shrink-0 mt-1"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg><p class="text-gray-500">Vendas instáveis e crescimento travado.</p></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500/50 shrink-0 mt-1"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg><p class="text-gray-500">Decisões baseadas puramente em "achismo".</p></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Solution -->
+                        <div class="bg-[#0f172a] border border-blue-500/20 rounded-sm p-8 md:p-12 relative overflow-hidden shadow-[0_0_50px_-20px_rgba(59,130,246,0.2)]">
+                            <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/20 blur-[80px] rounded-full pointer-events-none"></div>
+                            <div class="relative z-10">
+                                <div class="flex items-center gap-4 mb-8 border-b border-blue-500/20 pb-6">
+                                    <div class="text-orange-500"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+                                    <h3 class="text-2xl font-bold text-white">Com Estratégia Inovadora</h3>
+                                </div>
+                                <ul class="space-y-6">
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 shrink-0 mt-1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><div><h4 class="font-bold text-white">Crescimento estruturado</h4><p class="text-blue-200/60 text-sm">Escalabilidade com previsibilidade.</p></div></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 shrink-0 mt-1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><div><h4 class="font-bold text-white">Estratégia comercial clara</h4><p class="text-blue-200/60 text-sm">Processos definidos que convertem.</p></div></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 shrink-0 mt-1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><div><h4 class="font-bold text-white">Posicionamento forte</h4><p class="text-blue-200/60 text-sm">Sua marca como referência no setor.</p></div></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 shrink-0 mt-1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><div><h4 class="font-bold text-white">Marketing & Vendas integrados</h4><p class="text-blue-200/60 text-sm">Uma máquina única de receita.</p></div></li>
+                                    <li class="flex gap-4 items-start"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-500 shrink-0 mt-1"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><div><h4 class="font-bold text-white">Inteligência de Dados</h4><p class="text-blue-200/60 text-sm">Decisões guiadas por método.</p></div></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FEATURES SECTION -->
+            <section id="solutions" class="py-24 bg-[#050505] relative overflow-hidden">
+                <div class="max-w-4xl mx-auto px-6 text-center mb-24 relative z-10">
+                    <h4 class="text-orange-500 font-bold uppercase tracking-widest text-sm mb-4">Proposta de Valor</h4>
+                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                      Tudo o que um negócio precisa<br />para escalar de verdade.
+                    </h2>
+                    <p className="text-gray-400 text-lg leading-relaxed">
+                      A <strong>Estratégia Inovadora</strong> atua como um braço estratégico do seu negócio. Unimos visão empresarial, marketing, vendas e posicionamento em um único modelo de execução, focado em crescimento real e sustentável.
+                    </p>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Feature Cards -->
+                        <div class="bg-[#0f1016] border border-white/5 p-8 group hover:border-orange-500/50 transition-all duration-300 rounded-sm">
+                            <div class="w-12 h-12 bg-blue-900/20 text-blue-400 flex items-center justify-center mb-6 rounded-sm border border-blue-500/20 group-hover:text-orange-500 group-hover:border-orange-500/20 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Estratégia Comercial</h3>
+                            <p class="text-gray-500 text-sm">Processos de vendas validados e otimização de conversão para aumentar a receita.</p>
+                        </div>
+                        <div class="bg-[#0f1016] border border-white/5 p-8 group hover:border-orange-500/50 transition-all duration-300 rounded-sm">
+                            <div class="w-12 h-12 bg-blue-900/20 text-blue-400 flex items-center justify-center mb-6 rounded-sm border border-blue-500/20 group-hover:text-orange-500 group-hover:border-orange-500/20 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Posicionamento de Marca</h3>
+                            <p class="text-gray-500 text-sm">Construção de autoridade para que sua marca seja a escolha óbvia do mercado.</p>
+                        </div>
+                        <div class="bg-[#0f1016] border border-white/5 p-8 group hover:border-orange-500/50 transition-all duration-300 rounded-sm">
+                             <div class="w-12 h-12 bg-blue-900/20 text-blue-400 flex items-center justify-center mb-6 rounded-sm border border-blue-500/20 group-hover:text-orange-500 group-hover:border-orange-500/20 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Marketing Estratégico</h3>
+                            <p class="text-gray-500 text-sm">Campanhas focadas em performance e ROI, não apenas em métricas de vaidade.</p>
+                        </div>
+                        <div class="bg-[#0f1016] border border-white/5 p-8 group hover:border-orange-500/50 transition-all duration-300 rounded-sm md:col-span-1 lg:col-span-1">
+                             <div class="w-12 h-12 bg-blue-900/20 text-blue-400 flex items-center justify-center mb-6 rounded-sm border border-blue-500/20 group-hover:text-orange-500 group-hover:border-orange-500/20 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-3">Presença Digital</h3>
+                            <p class="text-gray-500 text-sm">Gestão de tráfego pago e conteúdo alinhados com objetivos de negócio.</p>
+                        </div>
+                        <div class="bg-[#0f1016] border border-white/5 p-8 group hover:border-orange-500/50 transition-all duration-300 rounded-sm md:col-span-2 lg:col-span-2 relative overflow-hidden">
+                             <div class="absolute top-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                             <div class="relative z-10 flex flex-col md:flex-row gap-6 items-start md:items-center">
+                                <div class="w-12 h-12 bg-orange-500/20 text-orange-400 flex items-center justify-center rounded-sm border border-orange-500/20 shrink-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-2">Assessoria Empresarial e Escala</h3>
+                                    <p class="text-gray-500 text-sm max-w-lg">Acompanhamento próximo para garantir que a execução siga o planejamento, corrigindo rotas e acelerando resultados.</p>
+                                </div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TESTIMONIALS SECTION -->
+            <section class="py-20 bg-[#020410] border-t border-white/5 relative overflow-hidden">
+                <div class="max-w-7xl mx-auto px-6 relative z-10">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+                            O que dizem quem já <span class="text-orange-500">cresceu</span>
+                        </h2>
+                        <p className="text-gray-400">Resultados reais de empresas que aplicaram o método.</p>
+                    </div>
+
+                    <div class="relative max-w-4xl mx-auto" id="testimonials-container">
+                        <!-- Arrows -->
+                        <button onclick="moveSlider(-1)" class="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 p-2 text-gray-500 hover:text-white transition-colors z-20">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+                        </button>
+                        <button onclick="moveSlider(1)" class="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 p-2 text-gray-500 hover:text-white transition-colors z-20">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+                        </button>
+
+                        <div class="overflow-hidden relative min-h-[300px]">
+                            <div id="slider-track" class="flex transition-transform duration-500 ease-out h-full" style="transform: translateX(0%);">
+                                <!-- Slides added via JS -->
+                            </div>
+                        </div>
+
+                        <div id="slider-dots" class="flex justify-center gap-2 mt-8">
+                            <!-- Dots added via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AUTHORITY SECTION -->
+            <section class="bg-[#0a0c14] border-t border-white/5 py-24 relative">
+                <div class="max-w-5xl mx-auto px-6 flex flex-col items-center text-center">
+                    <div class="mb-6 text-orange-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor" stroke="none" class="opacity-50"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-8">
+                        Você não precisa tentar mais.<br />
+                        <span class="text-blue-500">Você precisa executar certo.</span>
+                    </h2>
+
+                    <div class="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 leading-relaxed mb-12">
+                        "Negócios que crescem não dependem de sorte, tendência ou promessa milagrosa. Crescem porque operam com método, clareza e estratégia. É isso que entregamos."
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-900/20 to-transparent border border-blue-500/20 p-8 md:p-12 rounded-xl w-full max-w-2xl relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-orange-500 to-transparent"></div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Está pronto para sair do amadorismo?</h3>
+                        <p class="text-gray-400 mb-8 text-sm">Menos achismo. Mais resultado.</p>
+                        <a href="https://wa.me/message/6DBQJ5GH657BD1" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto bg-orange-600 hover:bg-orange-500 text-white font-bold py-4 px-8 rounded-sm transition-all flex items-center justify-center gap-3 inline-flex">
+                            Falar com a Estratégia Inovadora
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="py-12 border-t border-white/5 bg-[#010208] text-center text-gray-600 text-sm">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <div class="text-orange-600"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></div>
+                    <span class="font-bold text-gray-400">Estratégia Inovadora</span>
+                </div>
+                <p>&copy; 2024 Estratégia Inovadora. Todos os direitos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-orange-500 transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">LinkedIn</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">Contato</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Floating WhatsApp -->
+        <a href="https://wa.me/message/6DBQJ5GH657BD1" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#128C7E] text-white p-4 rounded-full shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] transition-all hover:scale-110 flex items-center justify-center group" aria-label="Falar no WhatsApp">
+            <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+            </span>
+            <svg viewBox="0 0 24 24" width="28" height="28" class="fill-white group-hover:animate-pulse" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Logic Script (Slider, Bars, Scroll) -->
+    <script>
+        // 1. Animated Bars Generation
+        const barsContainer = document.getElementById('chart-bars');
+        const heights = [35, 45, 40, 60, 55, 75, 70, 90, 85, 100];
+        heights.forEach((h, i) => {
+            const wrapper = document.createElement('div');
+            wrapper.className = "w-full relative group cursor-pointer";
+            wrapper.innerHTML = `
+                <div class="w-full bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-sm animate-grow-bar hover:brightness-110 transition-all shadow-[0_0_10px_rgba(59,130,246,0.3)]" style="height: ${h}%; animation-delay: ${i * 100}ms"></div>
+                <div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-black/80 text-white text-[10px] px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-30 pointer-events-none">R$ ${h}k</div>
+            `;
+            barsContainer.appendChild(wrapper);
+        });
+
+        // 2. Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-[#020410]/90', 'backdrop-blur-md', 'border-b', 'border-white/5');
+                navbar.classList.remove('bg-transparent', 'py-4', 'md:py-6');
+                navbar.classList.add('py-3', 'md:py-4');
+            } else {
+                navbar.classList.remove('bg-[#020410]/90', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-3', 'md:py-4');
+                navbar.classList.add('bg-transparent', 'py-4', 'md:py-6');
+            }
+        });
+
+        // 3. Testimonials Slider
+        const reviews = [
+            { name: "Ricardo Mendes", role: "CEO, TechSolutions", stars: 5, text: "A Estratégia Inovadora mudou o jogo para nós. Saímos da estagnação para um crescimento de 30% ao mês. O método é extremamente prático." },
+            { name: "Fernanda Lima", role: "Fundadora, FL Marketing", stars: 5, text: "O nível de profissionalismo e clareza que eles trouxeram para o nosso comercial foi absurdo. Finalmente temos previsibilidade de caixa." },
+            { name: "Roberto Campos", role: "Diretor, Construtora Campos", stars: 4, text: "Vou ser sincero, o valor assustou um pouco no início. Mas o retorno sobre o investimento pagou a consultoria em menos de 3 meses. Valeu cada centavo." },
+            { name: "Juliana Alves", role: "Sócia, Alves & Co", stars: 5, text: "Estratégia pura. Sem hacks milagrosos, apenas processos sólidos que funcionam. Minha equipe de vendas nunca esteve tão alinhada." },
+            { name: "Carlos Eduardo", role: "VP de Vendas, LogiTrans", stars: 4, text: "Confesso que hesitei muito por conta do preço. Parecia acima do nosso orçamento. Decidimos arriscar e o faturamento gerado nas primeiras semanas já cobriu o investimento." }
+        ];
+
+        let currentIndex = 0;
+        const track = document.getElementById('slider-track');
+        const dotsContainer = document.getElementById('slider-dots');
+
+        function renderSlides() {
+            track.innerHTML = '';
+            reviews.forEach((review) => {
+                const slide = document.createElement('div');
+                slide.className = "w-full flex-shrink-0 px-4";
+                
+                // Stars HTML
+                let starsHtml = '';
+                for(let i=0; i<5; i++) {
+                    const colorClass = i < review.stars ? "text-yellow-400 fill-yellow-400" : "text-gray-600";
+                    starsHtml += `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${colorClass}"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`;
+                }
+
+                slide.innerHTML = `
+                    <div class="bg-[#0f1016] border border-white/10 p-8 md:p-10 rounded-2xl h-full flex flex-col items-center text-center relative group hover:border-orange-500/30 transition-colors">
+                        <div class="absolute top-6 left-6 text-orange-500/10 group-hover:text-orange-500/20 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
+                        </div>
+                        <div class="flex gap-1 mb-6 relative z-10">${starsHtml}</div>
+                        <p class="text-lg md:text-xl text-gray-300 italic mb-8 relative z-10 leading-relaxed">"${review.text}"</p>
+                        <div class="mt-auto">
+                            <h4 class="text-white font-bold text-lg">${review.name}</h4>
+                            <span class="text-sm text-gray-500">${review.role}</span>
+                        </div>
+                    </div>
+                `;
+                track.appendChild(slide);
+            });
+        }
+
+        function renderDots() {
+            dotsContainer.innerHTML = '';
+            reviews.forEach((_, i) => {
+                const btn = document.createElement('button');
+                btn.className = `w-2 h-2 rounded-full transition-all ${i === currentIndex ? 'bg-orange-500 w-6' : 'bg-gray-700'}`;
+                btn.onclick = () => { currentIndex = i; updateSlider(); };
+                dotsContainer.appendChild(btn);
+            });
+        }
+
+        function updateSlider() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            renderDots();
+        }
+
+        function moveSlider(dir) {
+            currentIndex = (currentIndex + dir + reviews.length) % reviews.length;
+            updateSlider();
+        }
+
+        renderSlides();
+        renderDots();
+        setInterval(() => moveSlider(1), 6000); // Auto play
+    </script>
+</body>
+</html>
